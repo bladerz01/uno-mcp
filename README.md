@@ -198,7 +198,7 @@ Each plan shares a monthly pool across its VMs. Free accounts get 50 cloud hours
 - Plans & Specs: [https://uno.place/how-it-works/plans/](https://uno.place/how-it-works/plans/)
 - Sleep & Wake Behavior: [https://uno.place/how-it-works/sleep-and-wake/](https://uno.place/how-it-works/sleep-and-wake/)
 - Self-Hosted MCP Guide: [https://uno.place/guides/mcp-server/](https://uno.place/guides/mcp-server/)
-- Independent Benchmark (Dec 18, 2026 ComputeSDK Dax): [Uno #11 of 51, 49.96 s, $0.0011/workload — lowest cost among priced providers](https://www.computesdk.com/benchmarks/sandboxes/dax/uno)
+- [ComputeSDK Dax results for Uno](https://www.computesdk.com/benchmarks/sandboxes/dax/uno) and [provider comparison](https://www.computesdk.com/benchmarks/sandboxes/dax). Check the run date and iteration count before comparing results. The displayed cost estimates use ComputeSDK managed pricing and exclude sandbox creation and teardown. For direct billing, use the [Uno plan table](https://uno.place/how-it-works/plans/).
 - Zero-signup Instant Sandbox (`curl`, no account/card): `POST https://console.uno.place/api/v1/sandboxes`
 - Benchmarks: [https://uno.place/bench/](https://uno.place/bench/)
 - Privacy Policy: [https://uno.place/privacy/](https://uno.place/privacy/) · Terms of Service: [https://uno.place/terms/](https://uno.place/terms/)
