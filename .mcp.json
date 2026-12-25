@@ -2,7 +2,7 @@
   "mcpServers": {
     "uno": {
       "type": "http",
-      "url": "https://console.uno.place/api/v1/mcp"
+      "url": "https://console.uno4.dev/api/v1/mcp"
     }
   }
 }

@@ -2,19 +2,19 @@
 
 Connect **ChatGPT**, **Claude**, **Claude Code**, **Codex**, and **Cursor** to **Uno** (`uno.place`) over Remote MCP (`Streamable HTTP` + OAuth 2.1) — give your AI assistant free static site hosting, free Spark serverless functions, ephemeral Linux runners, persistent Firecracker microVM cloud computers, and Uno Drive cloud storage.
 
-- **Canonical Remote MCP URL:** `https://console.uno.place/api/v1/mcp`
+- **Remote MCP URL for client setup:** `https://console.uno4.dev/api/v1/mcp`
 - **Transport:** Streamable HTTP (`OAuth 2.1` + `PKCE S256` + `DCR` + `CIMD`)
 - **Documentation:** [uno.place/how-it-works/api-and-mcp/](https://uno.place/how-it-works/api-and-mcp/) · [console.uno.place/docs](https://console.uno.place/docs) · [uno.place/llms.txt](https://uno.place/llms.txt)
 - **OpenAPI Spec:** [console.uno.place/api/v1/openapi.yaml](https://console.uno.place/api/v1/openapi.yaml)
 - **Security Policy:** [SECURITY.md](./SECURITY.md)
 
-> **Domain transition note:** `https://console.uno.place/api/v1/mcp` is the canonical brand endpoint. During the final OAuth metadata alignment, existing connections on `https://console.uno4.dev/api/v1/mcp` remain supported as a backward-compatible alias; if an OAuth client requires strict host-matched `/.well-known` discovery before the domain cutover completes, `https://console.uno4.dev/api/v1/mcp` can be used temporarily.
+> **Endpoint compatibility.** The [Uno setup guide](https://uno.place/how-it-works/api-and-mcp/) and [OAuth metadata](https://console.uno4.dev/api/v1/mcp/.well-known/oauth-protected-resource) identify `https://console.uno4.dev/api/v1/mcp` as the resource. Use it for OAuth clients during the domain transition. The pending registry manifest targets `https://console.uno.place/api/v1/mcp`. Recheck that host's resource identifier before publishing the registry entry.
 
 ---
 
 ## Why Connect Uno via MCP?
 
-Built-in chat sandboxes reset after every turn, lack persistent files or public URLs, and cannot host webhooks, bots, or databases. Uno adds a clear, zero-friction progression directly inside your AI chat or coding CLI:
+Choose a service based on what you want to keep after the chat ends.
 
 1. **Sites (Free):** Publish HTML, landing pages, SPAs, reports, and contact forms to a live URL in seconds.
 2. **Spark (Free, serverless):** Deploy a single JavaScript or Python file (`https://<name>.spark.uno4.me/`) for Telegram bots, webhooks, and JSON APIs with built-in key-value storage (`env.KV`) and timers (`env.TIMERS`) — no server required.
@@ -24,9 +24,9 @@ Built-in chat sandboxes reset after every turn, lack persistent files or public 
 
 ---
 
-## Quick Setup (1-Click & CLI Configs)
+## Connect a client
 
-No API key to copy or paste. Every client below signs in with OAuth 2.1 (`PKCE S256`) on your Uno account.
+Sign in with your Uno account using OAuth. Keep passwords and API keys out of chat.
 
 ### 1. Claude Desktop & `claude.ai`
 
@@ -36,7 +36,7 @@ Uno is live in the official **[Anthropic Claude Connectors Directory](https://cl
 2. Click **Add custom connector**.
 3. Enter:
    - **Name:** `Uno`
-   - **Remote MCP server URL:** `https://console.uno.place/api/v1/mcp`
+   - **Remote MCP server URL:** `https://console.uno4.dev/api/v1/mcp`
 4. Click **Connect**, sign in to Uno (or create an account in one click), and choose which permissions to enable.
 
 ### 2. ChatGPT (Developer Mode / Apps)
@@ -45,7 +45,7 @@ Uno is live in the official **[Anthropic Claude Connectors Directory](https://cl
 2. Click **Create** / **Add App** and select **Remote MCP Server**.
 3. Set the **MCP Server URL** to:
    ```text
-   https://console.uno.place/api/v1/mcp
+   https://console.uno4.dev/api/v1/mcp
    ```
 4. Complete the OAuth 2.1 sign-in flow and review the requested scopes.
 
@@ -54,7 +54,7 @@ Uno is live in the official **[Anthropic Claude Connectors Directory](https://cl
 Add the remote server with one command:
 
 ```bash
-claude mcp add --transport http uno https://console.uno.place/api/v1/mcp
+claude mcp add --transport http uno https://console.uno4.dev/api/v1/mcp
 ```
 
 Or commit [`.mcp.json`](./.mcp.json) in your project root:
@@ -64,27 +64,35 @@ Or commit [`.mcp.json`](./.mcp.json) in your project root:
   "mcpServers": {
     "uno": {
       "type": "http",
-      "url": "https://console.uno.place/api/v1/mcp"
+      "url": "https://console.uno4.dev/api/v1/mcp"
     }
   }
 }
 ```
 
-This repository also includes a ready-to-use Claude Code plugin bundle under [`claude-plugin/`](./claude-plugin/) (`plugin.json` + the `uno-cloud-computer` skill).
+To install the bundled skill and MCP server together, use the plugin instead of adding a second copy of the connector. In Claude Code run
+
+```text
+/plugin marketplace add bladerz01/uno-mcp
+/plugin install uno-mcp@uno-place
+/reload-plugins
+```
+
+Open `/mcp` to sign in and review the permissions. Start with a read-only request such as “List my Uno computers and their current status.” The plugin loads [the same server configuration](./.mcp.json) as the project setup above.
 
 ### 4. OpenAI Codex CLI
 
 Add Uno via CLI:
 
 ```bash
-codex mcp add uno --url https://console.uno.place/api/v1/mcp
+codex mcp add uno --url https://console.uno4.dev/api/v1/mcp
 ```
 
 Or add the server to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.uno]
-url = "https://console.uno.place/api/v1/mcp"
+url = "https://console.uno4.dev/api/v1/mcp"
 ```
 
 ### 5. Cursor
@@ -95,7 +103,7 @@ Open **Settings → Cursor Settings → MCP → Add new global MCP server** (or 
 {
   "mcpServers": {
     "uno": {
-      "url": "https://console.uno.place/api/v1/mcp"
+      "url": "https://console.uno4.dev/api/v1/mcp"
     }
   }
 }
@@ -137,7 +145,7 @@ Uno enforces strict least-privilege defaults so connecting an AI chat stays safe
 
 - **Opt-in high-impact scopes:** On the OAuth consent screen, read-only status, static sites, and Drive scopes start enabled, while **`boxes:write`** (wake/sleep computers and run shell commands as root) and **`boxes:create`** (create new computers within your plan) are **unchecked by default**. You must explicitly tick them to grant shell or provisioning rights.
 - **Per-computer scoping:** You can authorize an app for all your computers or restrict it to a single computer.
-- **Confirmation prompts:** Publishing, deleting, file writes, and shell execution carry `destructiveHint: true` so your chat client prompts before executing.
+- **Confirmation prompts:** Publishing, deleting, file writes, and shell execution carry `destructiveHint: true` so a compatible client can request confirmation. Check the client settings before granting write access.
 - **Access Log audit trail:** Every command an agent runs and every file it reads or writes on a computer is recorded in that computer's **Access Log** as `Connected app "ChatGPT"`, `Connected app "Claude"`, or `Agent token "<name>"`. You can inspect activity and revoke any connected app in one click in **Console → Agents & API**.
 - **Agents cannot spend money:** Connected apps cannot buy plans, add cards, change billing, or read account passwords. When a task requires a paid computer, the API returns `402 PLAN_REQUIRED` and the agent calls `get_trial_link` so you decide in Stripe.
 
@@ -157,7 +165,10 @@ Pricing starts **from $5/month ($10 in the Americas), + VAT**. Live prices are a
 | **Pro** | $70/mo | $90/mo | 16 vCPU | 16 GB | 120 GB per computer | 12,000 h | 300 GB | 1 |
 | **Max** | $200/mo | $200/mo | 32 vCPU | 48 GB | 300 GB per computer | 36,000 h | 1,024 GB | 5 |
 
-Key notes:
+### How the pool works
+
+Each plan shares a monthly pool across its VMs. Free accounts get 50 cloud hours for Instant VMs. With one vCPU, a 256 MB VM uses 0.25 cloud hours per hour and a 512 MB VM uses 0.5. Larger VMs use the greater of the vCPU count and memory rounded up to whole GB. A 2 vCPU, 4 GB VM uses four cloud hours per hour. Paid plans can opt in to $0.012 per additional cloud hour. See [the metering rules](https://uno.place/how-it-works/plans/).
+
 - **Free tier included:** **Sites** (static hosting + forms) and **Spark** (separate free serverless JS/Python service, not a plan tier) are included at no cost. Small and Plus also start with a **3-day free trial with a card ($0 today)**.
 - **Americas routing:** Americas plans run on a **server in the Netherlands with a clean US exit IP**.
 - **Shared vCPU & NVMe quotas:** vCPU is shared across the host; disk figures are per-computer NVMe quotas (keep your own backups for critical data).
@@ -170,10 +181,11 @@ Key notes:
 
 | Path | Purpose |
 |---|---|
-| [`server.json`](./server.json) | Official MCP Registry manifest (`2025-12-11` schema, `place.uno/mcp`) |
+| [`server.json`](./server.json) | Draft for the official MCP Registry (`2025-12-11` schema, `place.uno/mcp`) |
 | [`.mcp.json`](./.mcp.json) | Remote Streamable HTTP MCP client config for Claude Code and compatible clients |
-| [`claude-plugin/plugin.json`](./claude-plugin/plugin.json) | Claude Code plugin manifest (`uno-mcp`) |
-| [`claude-plugin/skills/uno-cloud-computer/SKILL.md`](./claude-plugin/skills/uno-cloud-computer/SKILL.md) | Agent skill guiding tool selection, pricing accuracy, and security boundaries |
+| [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Claude Code marketplace entry (`uno-place`) |
+| [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | Claude Code plugin manifest (`uno-mcp`) |
+| [`skills/uno-cloud-computer/SKILL.md`](./skills/uno-cloud-computer/SKILL.md) | Agent skill guiding tool selection, pricing accuracy, and security boundaries |
 | [`SECURITY.md`](./SECURITY.md) | OWASP Agentic + MITRE ATLAS security model & vulnerability disclosure |
 | [`LICENSE`](./LICENSE) | Apache License 2.0 |
 

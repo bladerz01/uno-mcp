@@ -1,8 +1,8 @@
 # Security Policy & Threat Model — Uno Official Remote MCP Server
 
-This document describes the security architecture, threat mitigations (aligned with **OWASP Top 10 for Agentic Applications** and **MITRE ATLAS**), and vulnerability reporting process for the Uno Remote MCP Server (`https://console.uno.place/api/v1/mcp`).
+This document describes the security architecture, threat mitigations (aligned with **OWASP Top 10 for Agentic Applications** and **MITRE ATLAS**), and vulnerability reporting process for the Uno Remote MCP Server (`https://console.uno4.dev/api/v1/mcp`).
 
-> **Scope of this repository:** `bladerz01/uno-mcp` is a thin, documentation-and-manifest public repository containing zero backend source code and zero embedded credentials. All tool execution runs remotely on Uno's production infrastructure (`console.uno.place`) behind OAuth 2.1.
+> **Scope of this repository:** `bladerz01/uno-mcp` is a thin, documentation-and-manifest public repository containing zero backend source code and zero embedded credentials. All tool execution runs remotely on Uno's production infrastructure (`console.uno4.dev` for the current OAuth resource) behind OAuth 2.1.
 
 ---
 
@@ -11,7 +11,7 @@ This document describes the security architecture, threat mitigations (aligned w
 | Control Layer | Implementation |
 |---|---|
 | **Compute Isolation** | Every Uno cloud computer runs inside a dedicated **Firecracker microVM** with its own Linux kernel and isolated filesystem—no shared container kernel across tenants. |
-| **Transport** | HTTPS-only MCP **Streamable HTTP** (`https://console.uno.place/api/v1/mcp`). Plain HTTP and `localhost` OAuth resource bindings are rejected. |
+| **Transport** | HTTPS-only MCP **Streamable HTTP** (`https://console.uno4.dev/api/v1/mcp`). Plain HTTP and `localhost` OAuth resource bindings are rejected. |
 | **Authentication** | **OAuth 2.1** with mandatory **PKCE (`S256`)**, **RFC 8414** Authorization Server Metadata, **RFC 9728** Protected Resource Metadata, **RFC 8707** Resource Indicators, **RFC 7591** Dynamic Client Registration (DCR), and **Client ID Metadata Documents (CIMD)**. |
 | **Token Lifecycle** | Short-lived OAuth access tokens with `refresh_token` rotation and an explicit revocation endpoint (`/api/v1/oidc/mcp/revoke`). Console API keys expire after 90 days and can be revoked in one click. |
 | **Least-Privilege Consent** | High-impact scopes (`boxes:write`, `boxes:create`) are **unchecked (opt-in) by default** on the OAuth consent screen. Users can restrict access to all computers or a single computer. |

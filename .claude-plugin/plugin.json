@@ -1,7 +1,7 @@
 {
   "name": "uno-mcp",
-  "version": "1.0.0",
-  "description": "Connect Claude Code to Uno for free static sites, free Spark serverless bots/APIs, ephemeral Linux runners, persistent Firecracker microVM cloud computers, and Uno Drive storage via OAuth 2.1.",
+  "version": "1.0.1",
+  "description": "Connect Claude Code to Uno to publish static sites, manage cloud files and run commands on Linux microVMs via OAuth.",
   "author": {
     "name": "Uno4 Labs LLC",
     "url": "https://uno.place/"
@@ -23,6 +23,6 @@
     "hosting",
     "oauth2"
   ],
-  "mcpServers": "../.mcp.json",
-  "skills": "./skills"
+  "privacyPolicyUrl": "https://uno.place/privacy/",
+  "icon": "./.claude-plugin/icon.png"
 }
