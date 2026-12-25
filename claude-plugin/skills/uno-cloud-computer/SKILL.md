@@ -36,7 +36,6 @@ Always pick the simplest, cheapest Uno surface that fits the workload and state 
   - Americas location: **server in the Netherlands with a clean US exit IP** (do not describe the host machine as physically located in the United States).
 - **Sleep, Wake, and Reboot:**
   - When it is idle, Uno puts the computer to sleep with its memory and running programs and wakes it on the first request; on a reboot your files stay and programs start again, so keep long-running processes under `systemd` or a Docker restart policy.
-  - Entering or leaving a Boost restarts the computer (~15 s).
   - A bot using `long polling` will **not** wake a sleeping computer—an incoming request (webhook) is required to wake it.
 - **Command Timeouts & Concurrency:**
   - Default command timeout: 60 s (max 3,600 s). One command runs at a time per computer (`409 BOX_BUSY` on overlap).
