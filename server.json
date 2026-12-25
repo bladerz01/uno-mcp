@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "place.uno/mcp",
+  "title": "Uno Cloud Computer & Hosting",
+  "description": "Cloud Linux microVMs, free static sites, Spark serverless functions, and Uno Drive via OAuth 2.1.",
+  "version": "1.0.0",
+  "websiteUrl": "https://uno.place/how-it-works/api-and-mcp/",
+  "icons": [
+    {
+      "src": "https://uno.place/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/bladerz01/uno-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://console.uno.place/api/v1/mcp"
+    }
+  ]
+}
