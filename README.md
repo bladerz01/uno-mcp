@@ -1,5 +1,7 @@
 # Uno Official Remote MCP Server (`bladerz01/uno-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bladerz01-uno-mcp-9fbf47f3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bladerz01-uno-mcp-9fbf47f3)
+
 Connect **ChatGPT**, **Claude**, **Claude Code**, **Codex**, and **Cursor** to **Uno** (`uno.place`) over Remote MCP (`Streamable HTTP` + OAuth 2.1) — give your AI assistant free static site hosting, free Spark serverless functions, ephemeral Linux runners, persistent Firecracker microVM cloud computers, and Uno Drive cloud storage.
 
 - **Remote MCP URL for client setup:** `https://console.uno4.dev/api/v1/mcp`
