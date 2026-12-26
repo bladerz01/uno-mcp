@@ -1,7 +1,24 @@
 # Uno Official Remote MCP Server (`bladerz01/uno-mcp`)
 
-Connect **ChatGPT**, **Claude**, **Claude Code**, **Codex**, and **Cursor** to **Uno** (`uno.place`) over Remote MCP (`Streamable HTTP` + OAuth 2.1) — give your AI assistant free static site hosting, free Spark serverless functions, ephemeral Linux runners, persistent Firecracker microVM cloud computers, and Uno Drive cloud storage.
+[![Claude Connectors Directory](https://img.shields.io/badge/Claude%20Connectors-Uno-blue)](https://claude.ai/directory/uno)
+[![mcpservers.org](https://img.shields.io/badge/mcpservers.org-uno--mcp-brightgreen)](https://mcpservers.org/servers/bladerz01/uno-mcp)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-lightgrey)](./LICENSE)
 
+Connect **ChatGPT**, **Claude**, **Claude Code**, **Codex**, and **Cursor** to **Uno** (`uno.place`) over Remote MCP (`Streamable HTTP` + OAuth 2.1) — give your AI assistant free static site hosting, free Spark serverless functions, keyless Instant Sandboxes, persistent Firecracker microVM cloud computers, and Uno Drive cloud storage.
+
+### Try in 1 `curl` — Keyless Instant Sandbox (no account, email, or card)
+
+```bash
+curl -sS -X POST https://console.uno.place/api/v1/sandboxes \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+Returns HTTP `201` with a running, air-gapped Linux Firecracker microVM (`1 vCPU / 512 MB RAM / 4 GB disk`, `egress_policy: "deny"`, 30-minute TTL, `0.5 CU`) and a guest `api_key` immediately — no browser login, email verification, or credit card required. When you want outbound internet access and persistent servers, claim it via `POST /auth/claim/email` and send a human the Stripe trial checkout link from `POST /api/v1/agent/card-link` (3-day free trial with a card, `$0 today`).
+
+- **Live Directories:** [Anthropic Claude Connectors Directory](https://claude.ai/directory/uno) · [mcpservers.org listing](https://mcpservers.org/servers/bladerz01/uno-mcp)
+- **Compute 2.0 Cloud Hours Pool:** Free `50 h/mo` (Instant VMs) · Small `$5/mo` (`750 h/mo`) · Plus `$20/mo` (`3,000 h/mo`) · Pro `$70/mo` (`12,000 h/mo`) · Max `$200/mo` (`36,000 h/mo`) — Americas `$10 / $30 / $90 / $200`, all `+ VAT` (Americas runs on a **server in the Netherlands with a clean US exit IP**).
+- **ComputeSDK Dax benchmark (Dec 18, 2026, 51 providers; 35 passed 7/7):** Uno ranked **#11/51** at `49.96s` median and **`$0.0011/workload`** (managed estimate, excluding create/teardown) — [Uno Dax report](https://www.computesdk.com/benchmarks/sandboxes/dax/uno).
 - **Remote MCP URL for client setup:** `https://console.uno4.dev/api/v1/mcp`
 - **Transport:** Streamable HTTP (`OAuth 2.1` + `PKCE S256` + `DCR` + `CIMD`)
 - **Documentation:** [uno.place/how-it-works/api-and-mcp/](https://uno.place/how-it-works/api-and-mcp/) · [console.uno.place/docs](https://console.uno.place/docs) · [uno.place/llms.txt](https://uno.place/llms.txt)
@@ -30,7 +47,7 @@ Sign in with your Uno account using OAuth. Keep passwords and API keys out of ch
 
 ### 1. Claude Desktop & `claude.ai`
 
-Uno is live in the official **[Anthropic Claude Connectors Directory](https://claude.ai/directory)** — search for **Uno** to connect in two clicks, or add it manually:
+Uno is live in the official **[Anthropic Claude Connectors Directory](https://claude.ai/directory/uno)** — search for **Uno** to connect in two clicks, or add it manually:
 
 1. Open **Settings → Connectors** (or **Customize → Connectors**) in `claude.ai` or Claude Desktop.
 2. Click **Add custom connector**.
@@ -198,7 +215,7 @@ Each plan shares a monthly pool across its VMs. Free accounts get 50 cloud hours
 - Plans & Specs: [https://uno.place/how-it-works/plans/](https://uno.place/how-it-works/plans/)
 - Sleep & Wake Behavior: [https://uno.place/how-it-works/sleep-and-wake/](https://uno.place/how-it-works/sleep-and-wake/)
 - Self-Hosted MCP Guide: [https://uno.place/guides/mcp-server/](https://uno.place/guides/mcp-server/)
-- [ComputeSDK Dax results for Uno](https://www.computesdk.com/benchmarks/sandboxes/dax/uno) and [provider comparison](https://www.computesdk.com/benchmarks/sandboxes/dax). Check the run date and iteration count before comparing results. The displayed cost estimates use ComputeSDK managed pricing and exclude sandbox creation and teardown. For direct billing, use the [Uno plan table](https://uno.place/how-it-works/plans/).
+- [ComputeSDK Dax results for Uno](https://www.computesdk.com/benchmarks/sandboxes/dax/uno) and [provider comparison](https://www.computesdk.com/benchmarks/sandboxes/dax) — Dec 18, 2026 run: 51 providers (35 passed 7/7), Uno **#11/51**, `49.96s` median, `$0.0011/workload`. Check the run date and iteration count before comparing results. The displayed cost estimates use ComputeSDK managed pricing and exclude sandbox creation and teardown. For direct billing, use the [Uno plan table](https://uno.place/how-it-works/plans/).
 - Zero-signup Instant Sandbox (`curl`, no account/card): `POST https://console.uno.place/api/v1/sandboxes`
 - Benchmarks: [https://uno.place/bench/](https://uno.place/bench/)
 - Privacy Policy: [https://uno.place/privacy/](https://uno.place/privacy/) · Terms of Service: [https://uno.place/terms/](https://uno.place/terms/)
